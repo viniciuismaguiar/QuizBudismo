@@ -1,0 +1,238 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ */
+package view;
+import controlador.Controlador2;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import modelo.Pergunta;
+import javax.swing.JLabel;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+/**
+ *
+ * @author Discentes
+ */
+public class Quizzes extends javax.swing.JPanel {
+    
+    
+    
+    
+    /**
+     * Creates new form Quiz1
+     */
+    public Quizzes(Controlador2 v) {
+        this.v = v;
+        initComponents();
+        ajustarTextoBotoes();
+
+    }
+
+    public void ExibirPergun(Pergunta p, int numeroQuest) {
+    this.r = p;
+
+    // --- 1. CARREGAR A IMAGEM DO NÚMERO DA QUESTÃO ---
+    String caminhoNum = "/imagens/" + numeroQuest + ".png";
+    try {
+        java.net.URL imgUrlNum = getClass().getResource(caminhoNum);
+        if (imgUrlNum != null) {
+            ImageIcon iconNum = new ImageIcon(imgUrlNum);
+            int largura = jLabelNum.getWidth() > 0 ? jLabelNum.getWidth() : 50;
+            int altura = jLabelNum.getHeight() > 0 ? jLabelNum.getHeight() : 50;
+            java.awt.Image imgRed = iconNum.getImage().getScaledInstance(largura, altura, java.awt.Image.SCALE_SMOOTH);
+            jLabelNum.setIcon(new ImageIcon(imgRed));
+            jLabelNum.setText("");
+        } else {
+            jLabelNum.setText(String.valueOf(numeroQuest));
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    // --- 2. CARREGAR A IMAGEM DA QUESTÃO (ENUNCIADO) ---
+    // O padrão é "quest" + numeroQuest (Ex: /imagens/quest1.png)
+    String caminhoQuestao = "/imagens/quest" + numeroQuest + ".png";
+    
+    try {
+        java.net.URL imgUrlQuest = getClass().getResource(caminhoQuestao);
+        if (imgUrlQuest != null) {
+            ImageIcon iconQuestOriginal = new ImageIcon(imgUrlQuest);
+            
+            // Pega o tamanho atual do JLabel do enunciado (ou define um tamanho padrão)
+            int larguraQ = jLabelQuest.getWidth() > 0 ? jLabelQuest.getWidth() : 400;
+            int alturaQ = jLabelQuest.getHeight() > 0 ? jLabelQuest.getHeight() : 150;
+
+            // Redimensiona a imagem da questão mantendo a qualidade
+            java.awt.Image imgQuestRed = iconQuestOriginal.getImage().getScaledInstance(
+                larguraQ, 
+                alturaQ, 
+                java.awt.Image.SCALE_SMOOTH
+            );
+
+            // Aplica a imagem no JLabel e limpa qualquer texto antigo
+            jLabelQuest.setIcon(new ImageIcon(imgQuestRed));
+            jLabelQuest.setText(""); 
+        } else {
+            // Fallback: Se a imagem não existir, exibe o texto padrão da pergunta
+            jLabelQuest.setIcon(null);
+            jLabelQuest.setText("<html><center>" + p.getEnunciado() + "</center></html>");
+        }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    // --- 3. ATUALIZAR AS ALTERNATIVAS DOS BOTÕES ---
+        String[] opcoes = p.getAlternativas();
+    
+    // Usando a estrutura com tabela HTML para garantir a quebra de linha uniforme que vimos antes
+        jButton1.setText("<html><table width='180' align='center'><tr><td align='center'>" + opcoes[0] + "</td></tr></table></html>");
+        jButton2.setText("<html><table width='180' align='center'><tr><td align='center'>" + opcoes[1] + "</td></tr></table></html>");
+        jButton3.setText("<html><table width='180' align='center'><tr><td align='center'>" + opcoes[2] + "</td></tr></table></html>");
+        jButton4.setText("<html><table width='180' align='center'><tr><td align='center'>" + opcoes[3] + "</td></tr></table></html>");
+    }
+
+    private void checarResp(int Selecionado) {
+        if (Selecionado == r.getRespostaCorreta()) {
+            v.respostaCorreta();
+        } else {
+            v.respostaErrada();
+        }
+    
+    }
+
+     private void ajustarTextoBotoes() {
+    javax.swing.JButton[] botoes = {jButton1, jButton2, jButton3, jButton4};
+
+    for (javax.swing.JButton btn : botoes) {
+        // Força o texto a ficar centralizado por cima da imagem que você escolheu
+        btn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btn.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        
+        btn.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 16));
+        // Garante a cor da letra (ajuste para BLACK ou WHITE dependendo da sua imagem)
+        btn.setForeground(java.awt.Color.BLACK); 
+        
+        // Remove o fundo cinza padrão do Swing para aparecer só a sua arte
+        btn.setBorderPainted(false);
+        btn.setContentAreaFilled(false);
+        btn.setFocusPainted(false);
+        btn.setOpaque(false);
+    }
+}
+    
+    
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabelNum = new javax.swing.JLabel();
+        jLabelQuest = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(255, 255, 255));
+
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/image (1).png"))); // NOI18N
+        jButton1.setBorder(null);
+        jButton1.setBorderPainted(false);
+        jButton1.setContentAreaFilled(false);
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/image (1).png"))); // NOI18N
+        jButton2.setBorder(null);
+        jButton2.setBorderPainted(false);
+        jButton2.setContentAreaFilled(false);
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/image (1).png"))); // NOI18N
+        jButton3.setBorder(null);
+        jButton3.setBorderPainted(false);
+        jButton3.setContentAreaFilled(false);
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagens/image (1).png"))); // NOI18N
+        jButton4.setBorder(null);
+        jButton4.setBorderPainted(false);
+        jButton4.setContentAreaFilled(false);
+        jButton4.addActionListener(this::jButton4ActionPerformed);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabelNum, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButton3)
+                                .addGap(38, 38, 38)
+                                .addComponent(jButton4))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jButton1)
+                                .addGap(38, 38, 38)
+                                .addComponent(jButton2))
+                            .addComponent(jLabelQuest, javax.swing.GroupLayout.PREFERRED_SIZE, 515, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(51, 51, 51)
+                .addComponent(jLabelNum, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabelQuest, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(43, 43, 43)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(76, 76, 76))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+       checarResp(0);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        checarResp(1);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        checarResp(2);
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+       checarResp(3);
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JLabel jLabelNum;
+    private javax.swing.JLabel jLabelQuest;
+    // End of variables declaration//GEN-END:variables
+
+    
+    public Controlador2 v;
+    public Pergunta r;
+}

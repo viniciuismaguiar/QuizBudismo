@@ -57,7 +57,11 @@ A aplicação é modularizada em diferentes painéis e janelas, permitindo uma t
 git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
 
 ```
+Ou copie o caminho no explorador de arquivos:
+```bash
+QuizBudismo-main/
 
+```
 
 2. Abra o **NetBeans**.
 3. Vá em **File > Open Project** e selecione a pasta raiz do **BudiQuiz**.

@@ -1,5 +1,7 @@
-Se você quiser deixar o seu README ainda mais técnico e completo — detalhando a arquitetura, o design das telas e as escolhas de implementação em Java —, aqui está uma versão estendida e aprimorada que você pode usar:
-
+Vídeo explicativo: 
+```bash 
+https://www.youtube.com/watch?v=_MjOaTO99JM
+```
 ---
 
 #  BudiQuiz
